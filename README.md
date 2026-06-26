@@ -8,7 +8,7 @@ several ways; this repo contains the corrected, reproducible, honestly-graded ve
 ## Layout
 
 ```
-log-report/
+log-report-solution/        # the fixed task (this is where the corrected solution lives)
   task.toml                 # valid TB2 TOML; top-level artifacts array; allow_internet=false
   instruction.md            # clear task + 4 numbered success criteria
   environment/
@@ -34,8 +34,8 @@ log-report/
 ## Verify
 
 ```bash
-harbor run -p log-report -a oracle     # reference solution -> reward 1
-harbor run -p log-report --agent nop   # no-op agent        -> reward 0
+harbor run -p log-report-solution -a oracle     # reference solution -> reward 1
+harbor run -p log-report-solution --agent nop   # no-op agent        -> reward 0
 ```
 
 Confirmed on Harbor 0.1.45: oracle scores reward 1 (4/4 tests pass), nop scores reward 0,
